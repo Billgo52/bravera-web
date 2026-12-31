@@ -46,7 +46,7 @@ export default function Home() {
     <div className="relative isolate overflow-hidden bg-[#0a1a28] px-[7vw]">
       <Landscape/>
       <header className="relative flex flex-wrap items-center justify-between gap-6 border-b border-white/20 py-7">
-        <a href="#" className="font-serif text-3xl leading-none">Bravera<span className="mt-1 block font-sans text-[10px] tracking-[.48em] uppercase">Capital</span></a>
+        <a href="#" aria-label="Bravera Capital, inicio"><img src="/bravera.svg" width="210" height="52" alt="Bravera Capital" /></a>
         <nav className="flex flex-wrap gap-5 text-sm"><a href="#empresa">Nosotros</a><a href="#unidades">Unidades</a><a href="#consulta">Consultas</a></nav>
       </header>
       <section className="relative pt-14 pb-[74vw] md:py-[9vw]">
