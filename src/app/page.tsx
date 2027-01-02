@@ -19,13 +19,18 @@ export default function Home() {
         <div className="presentacion"><small>Huancayo · Perú</small>
           <h1>{empresa.titular} <em>{empresa.titularDestacado}</em></h1>
           <p>{empresa.bajada}</p></div>
-        {areas.map(a=><a key={a.slug} href={`/unidades/${a.slug}/`}>
-          <Foto slug={a.slug} sizes="(max-width:700px) 50vw, 25vw" prioridad />
+        {areas.map((a,i)=><a key={a.slug} href={`/unidades/${a.slug}/`}>
+          <small aria-hidden>0{i+1}</small>
+          <Foto slug={a.slug} sizes="(max-width:1000px) 95vw, 33vw" prioridad />
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden><path d="M4 20 20 4M5 4h15v15"/></svg>
-          <strong>{a.nombre}</strong><span>{a.tema}</span>
+          <strong>{a.slug==="ingenieria" ? <>Ingeniería <br/>&amp; Construcción</> : a.nombre}</strong><span>{a.tema}</span>
         </a>)}
       </section>
     </div>
+    <section className="ruta">
+      <div><small>BRAVERA CAPITAL</small><h2>Del pedido a la entrega</h2></div>
+      <ol>{[['Revisión técnica','Precisamos cantidades, especificaciones y destino contigo.'],['Cotización','Detallamos el alcance, los costos y la fecha prevista de entrega.'],['Seguimiento','Coordinamos los avances y verificamos la entrega contra lo acordado.']].map(([titulo,texto],i)=><li key={titulo}><small>0{i+1}</small><h3>{titulo}</h3><p>{texto}</p></li>)}</ol>
+    </section>
     <section id="empresa" className="empresa">
         <div className="empresa-lema"><h2>Bravera Capital S.A.C.</h2><p>{empresa.nosotros}</p></div>
         <div className="publicos"><div><h3>Empresas y personas</h3><p>{empresa.privados}</p></div><div><h3>Sector público</h3><p>{empresa.publico}</p></div></div>

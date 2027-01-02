@@ -1,7 +1,7 @@
 {
   "slug": "motors",
   "nombre": "Motors",
-  "tema": "Compra y venta de vehículos",
+  "tema": "Compra, venta y alquiler",
   "descripcion": "Busca un vehículo, ofrece el tuyo o consulta por un alquiler en Huancayo.",
   "detalle": "Indica la ciudad, el modelo y el año que buscas o que deseas vender. Para alquileres, incluye las fechas.",
   "puntos": [

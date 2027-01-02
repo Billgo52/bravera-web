@@ -9,6 +9,8 @@ import inmobiliaria from '../contenido/inmobiliaria.json';
 import finance from '../contenido/finance.json';
 
 export type Unidad = { slug: string; nombre: string; tema: string; descripcion: string; detalle: string; puntos: string[]; recibeConsultas: boolean };
+if (finance.slug !== 'finance' || finance.recibeConsultas !== false)
+  throw Error('Finance debe mantenerse sin consultas hasta su habilitación formal.');
 export const areas: Unidad[] = [motors, supply, technology, transportes, ingenieria, inmobiliaria, finance];
 export const empresa = empresaJson;
 export const sitio = 'https://www.braveracapital.com';

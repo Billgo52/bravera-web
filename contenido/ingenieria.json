@@ -2,12 +2,13 @@
   "slug": "ingenieria",
   "nombre": "Ingeniería & Construcción",
   "tema": "Proyectos e instalaciones",
-  "descripcion": "Proyectos de infraestructura, instalaciones y mantenimiento de edificaciones.",
+  "descripcion": "Planificación, remodelación y mantenimiento de espacios comerciales y edificios. El alcance se confirma según la especialidad y las habilitaciones requeridas.",
   "detalle": "Identifica la ubicación, las dimensiones y el estado actual de la obra. Distingue entre mantenimiento, remodelación y construcción nueva.",
   "puntos": [
-    "Infraestructura",
-    "Instalaciones",
-    "Mantenimiento de edificaciones"
+    "Evaluación de necesidades de mantenimiento",
+    "Remodelación de ambientes",
+    "Mantenimiento de instalaciones",
+    "Presupuestos de materiales y mano de obra"
   ],
   "recibeConsultas": true
 }

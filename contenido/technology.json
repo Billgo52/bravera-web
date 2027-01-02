@@ -1,8 +1,8 @@
 {
   "slug": "technology",
   "nombre": "Technology",
-  "tema": "Servicios TI para municipios",
-  "descripcion": "Cotiza servicios tecnológicos para tu municipalidad o empresa según sus términos de referencia.",
+  "tema": "Tecnología para entidades y empresas",
+  "descripcion": "Desde la conexión de una sede hasta la atención digital al ciudadano. Cotiza según las necesidades de tu empresa o los términos de referencia de tu municipalidad.",
   "detalle": "Indica la entidad, el distrito, la cantidad de equipos o usuarios y el plazo. Puedes incluir un enlace público a los términos de referencia.",
   "puntos": [
     "Mantenimiento de equipos de cómputo",

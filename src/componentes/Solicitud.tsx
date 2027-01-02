@@ -1,10 +1,16 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-type Props = { opciones?: string[]; unidades: { slug: string; nombre: string }[]; fija?: string; whatsapp?: string };
-export default function Solicitud({ opciones, unidades, fija, whatsapp }: Props) {
+type Props = { revision?:number; elegido?:string; opciones?: string[]; unidades: { slug: string; nombre: string }[]; fija?: string; whatsapp?: string };
+export default function Solicitud({ revision,elegido, opciones, unidades, fija, whatsapp }: Props) {
   const [slug, setSlug] = useState(fija ?? unidades[0].slug);
   const [tipo, elegir] = useState(opciones?.[0]);
+  useEffect(() => {
+    elegir(actual => actual && opciones?.includes(actual) ? actual : opciones?.[0]);
+  }, [opciones]);
+  useEffect(() => {
+    if (elegido) elegir(elegido);
+  }, [revision, elegido]);
   const [operacion, operar] = useState('Comprar');
   const mercado = fija === 'motors' || fija === 'inmobiliaria';
   const [mensaje, setMensaje] = useState('');
@@ -44,6 +50,7 @@ export default function Solicitud({ opciones, unidades, fija, whatsapp }: Props)
       onChange={e => { setMensaje(e.target.value); setAviso(''); setFalta(false); }} />
     {falta && <p id="falta" className="falta">Describe tu necesidad para preparar la solicitud.</p>}
     {whatsapp && <p className="nota">Al abrir WhatsApp, compartes el texto con ese servicio. Evita incluir datos sensibles. Bravera recibe tu consulta cuando confirmas el envío allí.</p>}
+    <p className="nota"><a className="underline" href="/legal/">Privacidad y condiciones</a></p>
     <div className="acciones">
       {whatsapp && <button className="boton oscuro">Abrir WhatsApp</button>}
       <button type={whatsapp ? 'button' : 'submit'} className={whatsapp ? 'boton borde' : 'boton oscuro'} onClick={whatsapp ? copiar : undefined}>Copiar solicitud</button>
