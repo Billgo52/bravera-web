@@ -28,17 +28,16 @@ function Landscape() {
   );
 }
 
-const units = [
-  ['Motors','Compra, venta y alquiler de vehículos. Para una consulta, indica el tipo de vehículo, la ciudad y el plazo.'],
-  ['Supply','Abastecimiento para empresas e instituciones. Evaluamos necesidades de materiales, equipos y suministros según sus especificaciones.'],
-  ['Technology','Software, gestión de proyectos y automatización de procesos empresariales.'],
-  ['Transportes','Logística, gestión de flotas y seguimiento de vehículos.'],
-  ['Ingeniería & Construcción','Proyectos de infraestructura, instalaciones y mantenimiento de edificaciones.'],
-  ['Inmobiliaria','Evaluación de terrenos y proyectos inmobiliarios. Sin oferta de inmuebles en este portal.'],
-  ['Finance','Evaluación de inversiones con capital propio. Su lanzamiento depende de la validación legal y regulatoria. Sin oferta de créditos ni captación de depósitos.'],
-];
+import { areas } from '../unidades';
+import { useEffect } from 'react';
+const units = areas.map(a=>[a.nombre,a.descripcion]);
 export default function Home() {
   const [unit,setUnit] = useState('Motors');
+  useEffect(()=>{
+    const slug = new URLSearchParams(location.search).get('unidad');
+    const area = areas.slice(0,5).find(a=>a.slug===slug);
+    if(area) setUnit(area.nombre);
+  },[]);
   const [message,setMessage] = useState('');
   const [copied,setCopied] = useState(false);
   const request = 'Consulta para Bravera ' + unit + '\n' + message.trim();
@@ -49,11 +48,17 @@ export default function Home() {
         <a href="#" aria-label="Bravera Capital, inicio"><img src="/bravera.svg" width="210" height="52" alt="Bravera Capital" /></a>
         <nav className="flex flex-wrap gap-5 text-sm"><a href="#empresa">Nosotros</a><a href="#unidades">Unidades</a><a href="#consulta">Consultas</a></nav>
       </header>
-      <section className="relative pt-14 pb-[74vw] md:py-[9vw]">
-        <p className="text-xs tracking-[.19em] uppercase text-[#f3ce98]">Huancayo · Junín · Perú</p>
-        <h1 className="my-7 font-serif text-[clamp(2.55rem,9vw,7rem)] leading-none tracking-[-.045em] md:text-[5.4vw]">De Huancayo a<br/><em className="text-[#f3ce98]">nuevos mercados.</em></h1>
-        <p className="mb-8 max-w-sm text-lg text-slate-300 md:max-w-[34vw]">En Bravera Capital desarrollamos negocios en movilidad, abastecimiento y tecnología para personas, empresas e instituciones.</p>
-        <a href="#unidades" className="inline-block rounded-full bg-[#f3ce98] px-6 py-3 text-[#101d2e]">Explorar las unidades ↓</a>
+      <section id="unidades" className="relative py-10 md:py-16">
+        <p className="text-xs tracking-[.2em] uppercase text-[#f3ce98]">Huancayo · Junín · Perú</p>
+        <h1 className="my-5 font-serif text-5xl md:text-6xl">Unidades de negocio</h1>
+        <p className="mb-7 text-slate-200">Elige una unidad para conocer su actividad y disponibilidad.</p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:w-[72%] lg:grid-cols-3">
+          {areas.map(a=><a key={a.slug} href={`/unidades/${a.slug}/`} className="group rounded-lg border border-white/25 bg-[#101d2e]/95 p-5 transition-colors hover:border-[#f3ce98] focus-visible:outline-2">
+            <span aria-hidden className="float-right text-[#f3ce98] motion-safe:transition-transform motion-safe:group-hover:translate-x-1">↗</span>
+            <span className="block font-serif text-2xl">{a.slug==='ingenieria'?'Ingeniería':a.nombre}</span>
+            <span className="text-sm text-[#f3ce98]">{a.tema}</span>
+          </a>)}
+        </div>
       </section>
     </div>
     <section id="empresa" className="grid gap-8 bg-[#f7f4ec] px-[7vw] py-20 text-[#101d2e] md:grid-cols-2">
@@ -61,15 +66,6 @@ export default function Home() {
       <div className="space-y-5 text-lg"><p>Somos una empresa peruana con sede en Huancayo. Evaluamos inversiones y desarrollamos proyectos de comercio y servicios. El negocio vehicular es una de nuestras líneas más avanzadas.</p>
       <h3 className="font-bold">Empresas y personas</h3><p>Para evaluar una compra, alquiler o proyecto, necesitamos conocer el uso previsto, las cantidades y la fecha de entrega.</p>
       <h3 className="font-bold">Sector público</h3><p>Analizamos requerimientos de bienes, servicios y obras. La participación en cada proceso depende de los registros y habilitaciones exigidos.</p></div>
-    </section>
-    <section id="unidades" className="px-[7vw] py-20">
-      <h2 className="font-serif text-5xl">Unidades de negocio</h2>
-      <p className="my-7 max-w-xl text-slate-300">Estas son nuestras siete líneas de desarrollo. La disponibilidad de cada servicio se confirma por separado.</p>
-      {units.map(([name,desc],i)=><details key={name} open={i===0} className="group border-t border-white/25 py-5">
-        <summary className="flex cursor-pointer list-none items-center gap-4"><span className="text-sm text-[#f3ce98]">0{i+1}</span><span className="flex-1 font-serif text-2xl md:text-4xl">Bravera {name}</span><span aria-hidden className="text-2xl group-open:rotate-45">+</span></summary>
-        <p className="mt-4 ml-8 max-w-xl text-slate-300">{desc}</p>
-        {i<5 && <a className="mt-4 ml-8 inline-block text-[#f3ce98] underline" href="#consulta" onClick={()=>{setUnit(name);setCopied(false)}}>Preparar consulta →</a>}
-      </details>)}
     </section>
     <section id="consulta" className="grid gap-10 bg-[#f7f4ec] px-[7vw] py-20 text-[#101d2e] md:grid-cols-2">
       <div><h2 className="font-serif text-5xl">Prepara tu solicitud</h2><p className="mt-6 max-w-sm">Describe lo que necesitas cotizar o la alianza que propones. Puedes copiar el mensaje para compartirlo. Esta página no envía ni guarda tus datos.</p></div>
