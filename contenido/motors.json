@@ -1,7 +1,7 @@
 {
   "slug": "motors",
   "nombre": "Motors",
-  "tema": "Compra, venta y alquiler",
+  "tema": "Autos, SUV y camionetas",
   "descripcion": "Busca un vehículo, ofrece el tuyo o consulta por un alquiler en Huancayo.",
   "detalle": "Indica la ciudad, el modelo y el año que buscas o que deseas vender. Para alquileres, incluye las fechas.",
   "puntos": [
@@ -10,5 +10,21 @@
     "Camionetas",
     "Vans"
   ],
-  "recibeConsultas": true
+  "recibeConsultas": true,
+  "encuadre": "78% 50%",
+  "procesoTitulo": "De la revisión a las llaves",
+  "proceso": [
+    {
+      "titulo": "Revisión del vehículo",
+      "texto": "Se revisan el estado, el kilometraje y la situación registral antes de avanzar."
+    },
+    {
+      "titulo": "Precio y fechas",
+      "texto": "Se acuerdan el precio, la forma de pago y el día de entrega. En un alquiler, también las fechas de uso."
+    },
+    {
+      "titulo": "Entrega",
+      "texto": "Se comprueban las llaves, los documentos y el estado acordado."
+    }
+  ]
 }

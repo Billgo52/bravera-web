@@ -10,5 +10,21 @@
     "Gestión de flotas y mantenimiento programado",
     "Seguimiento de vehículos y entregas"
   ],
-  "recibeConsultas": true
+  "recibeConsultas": true,
+  "encuadre": "88% 50%",
+  "procesoTitulo": "Del recojo al destino",
+  "proceso": [
+    {
+      "titulo": "Carga y recojo",
+      "texto": "Se precisan el peso, el volumen, el embalaje y el punto de recojo."
+    },
+    {
+      "titulo": "Ruta y horario",
+      "texto": "Se acuerdan el recorrido, las paradas y la hora prevista de llegada."
+    },
+    {
+      "titulo": "Destino",
+      "texto": "Se confirma quién recibe y se registra cualquier observación."
+    }
+  ]
 }

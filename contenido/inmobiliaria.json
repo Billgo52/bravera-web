@@ -1,7 +1,7 @@
 {
   "slug": "inmobiliaria",
   "nombre": "Inmobiliaria",
-  "tema": "Compra, venta y alquiler",
+  "tema": "Casas, terrenos y locales",
   "descripcion": "Explora por tipo de inmueble o cuéntanos qué propiedad quieres vender o alquilar.",
   "detalle": "Indica el distrito, el área aproximada y tu presupuesto. Evita compartir documentos o direcciones exactas.",
   "puntos": [
@@ -11,5 +11,21 @@
     "Locales comerciales",
     "Oficinas"
   ],
-  "recibeConsultas": true
+  "recibeConsultas": true,
+  "encuadre": "66% 50%",
+  "procesoTitulo": "Del predio a la firma",
+  "proceso": [
+    {
+      "titulo": "Predio y documentos",
+      "texto": "Se revisan la partida registral, el área y el uso permitido."
+    },
+    {
+      "titulo": "Visita y condiciones",
+      "texto": "Se acuerdan la visita, el precio y la forma de pago."
+    },
+    {
+      "titulo": "Firma",
+      "texto": "Se preparan los documentos para la firma y la entrega del inmueble."
+    }
+  ]
 }
