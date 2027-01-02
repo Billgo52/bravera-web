@@ -4,7 +4,7 @@ import { areas, conFoto, empresa } from '../unidades';
 export function Cabecera({ consulta = '/#consulta' }: { consulta?: string }) {
   return <header className="cabecera">
     <a href="/" aria-label="Bravera Capital, inicio"><img src="/bravera.svg" width="200" height="50" alt="Bravera Capital" /></a>
-    <nav aria-label="Principal"><a href="/#unidades">Unidades</a><a href="/#empresa">Nosotros</a><a href={consulta} className="destacado">Consultas</a></nav>
+    <nav aria-label="Principal"><a href="/#unidades">Unidades</a><a href="/#empresa">Nosotros</a><a href={consulta} className="destacado">Contacto <span aria-hidden></span></a></nav>
   </header>;
 }
 
@@ -12,7 +12,7 @@ export function Pie() {
   return <footer className="pie">
     <div><img src="/bravera.svg" width="180" height="45" alt="" />
       <p>Bravera Capital S.A.C.{empresa.ruc && <><br />RUC {empresa.ruc}</>}<br />Huancayo, Junín, Perú</p>
-      <p><small>Fotografías referenciales.</small></p>
+      <p><small>Imágenes referenciales. Portada de Motors creada con IA.</small></p>
       {empresa.correo && <p><a href={`mailto:${empresa.correo}`}>{empresa.correo}</a></p>}</div>
     <nav aria-label="Unidades de negocio"><ul>{areas.map(a => <li key={a.slug}><a href={`/unidades/${a.slug}/`}>Bravera {a.nombre}</a></li>)}</ul></nav>
   </footer>;

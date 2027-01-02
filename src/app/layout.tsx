@@ -7,7 +7,7 @@ import './globals.css';
 const titulo = localFont({ variable: '--f-titulo', weight: '200 900', adjustFontFallback: 'Times New Roman', src: '../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2' });
 const texto = localFont({ variable: '--f-texto', weight: '100 900', src: '../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2' });
 
-const title = 'Bravera Capital | Empresa peruana con siete unidades de negocio';
+const title = 'Bravera Capital | Vehículos, suministros y tecnología en Huancayo';
 const description = 'Conoce las unidades de negocio de Bravera Capital S.A.C., empresa peruana con sede en Huancayo, Junín.';
 export const metadata: Metadata = { metadataBase: new URL(sitio), title, description,
   openGraph: { type: 'website', locale: 'es_PE', siteName: 'Bravera Capital', title, description, url: '/', images: ['/og.png'] },

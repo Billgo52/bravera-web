@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import Relieve from '../componentes/Relieve';
+import Portada from '../componentes/Portada';
 import Solicitud from '../componentes/Solicitud';
 import { Cabecera, Foto, Pagina } from '../componentes/Marco';
 import { areas, empresa, sitio } from '../unidades';
@@ -17,30 +17,28 @@ export default function Home() {
   return <Pagina>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos).replace(/</g, '\\u003c') }} />
     <main>
-    <div className="portada">
-      <Relieve />
+    <div className="principal">
       <Cabecera />
-      <div id="contenido" className="portada-texto">
-        <h1>{empresa.titular} <em className={cursiva.className}>{empresa.titularDestacado}</em></h1>
-        <p>{empresa.bajada}</p>
-        <nav className="directos" aria-label="Acceso directo a las siete unidades">
-          {areas.map(a => <a key={a.slug} href={`/unidades/${a.slug}/`}>{a.nombre} <span aria-hidden="true">↗</span></a>)}
-        </nav>
-      </div>
+      <Portada italic={cursiva.className} slides={areas.slice(0,3).map((a,i)=>({
+        slug:a.slug, nombre:a.nombre, foto:i===0?'andes':a.slug,
+        titulo:[empresa.titular,'Equipamiento','Tecnología'][i],
+        acento:[empresa.titularDestacado,'para tu empresa.','para tu equipo.'][i],
+        texto:[empresa.bajada,'Envíanos tu lista de materiales o equipos. Revisamos cantidades, especificaciones y entrega en destino.','Cuéntanos qué tareas repite tu equipo. Evaluamos cómo automatizarlas y conectar tus sistemas.'][i]
+      }))}/>
     </div>
-      <section id="unidades" className="unidades">
-        <div className="encabezado"><h2>Siete unidades de negocio</h2><p>Elige una unidad para conocer su actividad y disponibilidad.</p></div>
-        <ul className="mosaico">{areas.map(a => <li key={a.slug}><a href={`/unidades/${a.slug}/`}>
-          <Foto slug={a.slug} sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" />
-          <span className="rotulo"><strong>{a.nombre}</strong><span>{a.tema}</span></span>
-        </a></li>)}</ul>
-      </section>
-      <section id="empresa" className="empresa">
-        <div className="empresa-lema"><h2>Una empresa peruana, desde Huancayo</h2><p>{empresa.nosotros}</p></div>
+    <section id="unidades" className="directorio">
+      <div className="intro"><span className="firma">Huancayo · Perú</span><h2>Unidades de negocio</h2></div>
+      <ul className="mosaico">{areas.map((a,i)=><li key={a.slug}><a href={`/unidades/${a.slug}/`}>
+        <small>0{i+1}</small><Foto slug={a.slug} sizes="150px"/>
+        <strong>{a.nombre}</strong><span>{a.tema}</span><b aria-hidden></b>
+      </a></li>)}</ul>
+    </section>
+    <section id="empresa" className="empresa">
+        <div className="empresa-lema"><h2>Bravera Capital S.A.C.</h2><p>{empresa.nosotros}</p></div>
         <div className="publicos"><div><h3>Empresas y personas</h3><p>{empresa.privados}</p></div><div><h3>Sector público</h3><p>{empresa.publico}</p></div></div>
       </section>
       <section id="consulta" className="consulta">
-        <div><h2>Prepara tu solicitud</h2><p>Describe lo que necesitas cotizar o la alianza que propones.</p>
+        <div><h2>Hablemos de tu proyecto</h2><p>Elige una unidad e indica qué necesitas, dónde y para cuándo.</p>
           <p className="nota">{empresa.whatsapp ? 'Se abrirá WhatsApp con tu mensaje listo para enviar. Esta página no guarda tus datos.' : 'Puedes copiar el mensaje para compartirlo. Esta página no envía ni guarda tus datos.'}</p></div>
         <Solicitud unidades={consultables} whatsapp={empresa.whatsapp} />
       </section>

@@ -13,3 +13,5 @@ Cada archivo procede de `https://images.unsplash.com/photo-` más este código:
 | ingenieria.jpg | 1504307651254-35680f356dfd |
 | inmobiliaria.jpg | 1500382017468-9049fed747ef |
 | finance.jpg | 1450101499163-c8848c66ca85 |
+
+andes.jpg · Imagen de referencia generada con OpenAI para la portada V3. No acredita flota propia.

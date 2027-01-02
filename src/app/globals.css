@@ -31,42 +31,6 @@ section { padding: clamp(4rem, 9vw, 8rem) var(--margen); }
 @media (max-width: 359px) { .cabecera nav a:first-child { display: none; } }
 
 /* Portada */
-.portada { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(100svh, 62rem); overflow: hidden; background: linear-gradient(#0a1a28, #12293a 70%); }
-.relieve { position: absolute; inset: 0; z-index: -1; }
-.relieve canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sol { position: absolute; top: 12%; right: 11%; width: clamp(210px, 29vw, 440px); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#ffdf9f, #bb7444); box-shadow: 0 0 160px rgb(243 206 152 / .22); }
-.sol::after { content: ''; position: absolute; inset: -7.5%; border: 1px solid rgb(249 203 136 / .4); border-radius: 50%; }
-.portada::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgb(10 26 40 / .9) 10%, rgb(10 26 40 / .62) 38%, transparent 58%); }
-.portada-texto { position: relative; z-index: 2; margin: auto 0; padding: 2rem var(--margen) 6rem; }
-.portada h1 { max-width: 11em; font-size: clamp(2.9rem, 7.4vw, 7rem); line-height: .98; letter-spacing: -.035em; }
-.portada h1 em { display: block; color: var(--oro); }
-.portada-texto > p { max-width: 33rem; margin: 1.75rem 0 2.25rem; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); color: #e3eaee; }
-.pausa { position: absolute; z-index: 3; right: var(--margen); bottom: 1.25rem; min-height: 2.5rem; padding: 0 .9rem; border-radius: 4px; background: rgb(10 26 40 / .8); font-size: .8125rem; cursor: pointer; }
-.pausa:hover { background: var(--azul); text-decoration: underline; }
-@media (max-width: 767px) {
-  .sol { top: 9%; right: -14%; }
-  .portada::before { background: linear-gradient(transparent 34%, rgb(10 26 40 / .8) 52%, rgb(10 26 40 / .62) 90%); }
-  .portada-texto { margin: auto 0 0; }
-}
-
-/* Unidades */
-.unidades { background: var(--azul); }
-.encabezado { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.encabezado p { max-width: 24rem; color: var(--niebla); }
-.mosaico { display: grid; gap: .75rem; }
-.mosaico a { position: relative; display: flex; align-items: end; height: 15rem; overflow: hidden; border-radius: 4px; background: var(--pizarra); }
-.mosaico .foto, .mosaico .sin-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--salida); }
-.sin-foto { background: repeating-radial-gradient(circle at 80% -20%, transparent 0 11px, rgb(243 206 152 / .22) 11px 12px), linear-gradient(160deg, #193449, #0a1a28); }
-.mosaico a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgb(10 26 40 / .78) 62%, rgb(10 26 40 / .94)); }
-.rotulo { position: relative; z-index: 1; width: 100%; padding: 1.25rem; transition: transform .6s var(--salida); }
-.rotulo strong { display: block; font: 400 clamp(1.5rem, 2vw, 1.9rem)/1.1 var(--f-titulo), Georgia, serif; letter-spacing: -.01em; }
-.rotulo span { display: block; margin-top: .35rem; color: var(--oro); font-size: .9375rem; }
-.rotulo::after { content: ''; display: block; height: 2px; margin-top: .9rem; background: var(--oro); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--salida); }
-.mosaico a:is(:hover, :focus-visible) .foto { transform: scale(1.06); }
-.mosaico a:is(:hover, :focus-visible) .rotulo::after { transform: none; }
-@media (min-width: 640px) { .mosaico { grid-template-columns: repeat(2, 1fr); } .mosaico a { height: 19rem; } .mosaico li:first-child { grid-column: 1 / -1; } }
-@media (min-width: 1100px) { .mosaico { grid-template-columns: repeat(12, 1fr); } .mosaico li, .mosaico li:first-child { grid-column: span 4; } .mosaico li:nth-child(n + 4) { grid-column: span 3; } .mosaico a { height: clamp(21rem, 27vw, 27rem); } }
-
 /* Empresa y consulta */
 .empresa { background: var(--crema); color: var(--azul); }
 .empresa-lema { display: grid; gap: 1.5rem 5rem; }
@@ -108,25 +72,90 @@ section { padding: clamp(4rem, 9vw, 8rem) var(--margen); }
 /* Movimiento. Todo el contenido es visible sin estas reglas. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  .sol { animation: amanecer 2.4s var(--salida) both; }
-  .portada h1 em { animation: descubrir 1.3s .15s var(--salida) both; }
   @supports (animation-timeline: view()) {
-    .mosaico li, .empresa-lema, .publicos > div, .alcance li { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .empresa-lema, .publicos > div, .alcance li { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
     .unidad-portada > .foto { animation: alejar linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
-@keyframes amanecer { from { transform: translateY(45%); } }
-@keyframes descubrir { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
 @keyframes subir { from { transform: translateY(36px); opacity: .25; } }
 @keyframes alejar { to { transform: scale(1.1); } }
 
-.directos { display:flex; flex-wrap:wrap; gap:.55rem; max-width:44rem }
-.directos a { background:#0a1a28e6; border:1px solid #a7977e; border-radius:6px; padding:.6rem .85rem; font-size:1rem; min-height:44px }
-.directos span { color:var(--oro); margin-left:.25rem }
-.directos a:is(:hover,:focus-visible) { background:var(--pizarra); border-color:var(--oro) }
-@media(max-width:767px) {
-  .portada-texto { padding-block:3rem 5rem }
-  .portada-texto > p { margin:1rem 0 1.25rem }
-  .directos a { font-size:.92rem; padding:.6rem .65rem }
+.principal { position:relative }
+.principal .cabecera {position:absolute;inset:0 var(--margen) auto;padding-inline:0;border-bottom:1px solid #ffffff45}
+.cabecera nav a.destacado {gap:12px;border:1px solid #fff9;padding-inline:16px}
+.escena {position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(660px,80svh,920px)}
+.panorama,.escena:before {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.escena:before {content:'';z-index:-1;background:linear-gradient(90deg,#051524ce,transparent 73%),linear-gradient(#041420a8,transparent 33%,transparent 62%,#041420e6)}
+.relato {margin:auto 0;padding:145px var(--margen) 56px}
+.firma {display:flex;align-items:center;gap:16px;text-transform:uppercase;font-size:.76rem;letter-spacing:.19em;color:var(--oro);font-weight:600}
+.firma:before {content:'';width:44px;height:1px;background:currentColor}
+.relato h1 {font-size:clamp(3.4rem,6.65vw,7rem);line-height:1;letter-spacing:-.05em;margin:22px 0}
+.relato em {display:block;color:var(--oro)}
+.relato p {max-width:425px;font-size:1.125rem}
+.ir {display:inline-flex;align-items:center;gap:32px;background:var(--oro);color:var(--noche);padding:11px 22px;margin-top:28px;font-weight:600;font-size:1rem}
+.ir span {font-size:1.25rem}
+.ir:hover {background:#ffe5bf}
+.control,.pasos,.flechas {display:flex;justify-content:space-between;align-items:center}
+.control {margin:0 var(--margen) 32px}
+.control button {cursor:pointer}
+.pasos button {padding:15px 4vw 12px 0;border-top:1px solid #fff6;font-size:1rem;color:#e2e7ec;text-align:left}
+.pasos small {margin-right:9px;font-size:.75rem}
+.pasos [aria-pressed=true],.pasos button:hover {color:var(--oro);border-color:currentColor}
+.flechas {gap:12px}
+.flechas button {display:grid;place-items:center;border-radius:50%;border:1px solid #fffb;width:48px;height:48px}
+.flechas button:hover {background:white;color:var(--noche)}
+.directorio {display:grid;grid-template-columns:32% 1fr;gap:6%;background:var(--crema);color:var(--azul);padding-block:clamp(56px,6vw,104px)}
+.intro {align-self:start;position:sticky;top:60px}
+.intro .firma {color:#905128;margin-bottom:22px}
+.mosaico li {border-top:1px solid #17283940}
+.mosaico li:last-child {border-bottom:1px solid #17283940}
+.mosaico a {display:grid;grid-template-columns:24px 14% 35% 1fr auto;gap:2%;align-items:center;padding-block:18px;outline-color:#905128}
+.mosaico img {width:100%;aspect-ratio:1.6;object-fit:cover;height:auto}
+.mosaico strong {font:400 clamp(1.25rem,1.8vw,2rem)/1.12 var(--f-titulo);letter-spacing:-.035em}
+.mosaico span,.mosaico small {font-size:.9rem;color:#425366}
+.mosaico b {font:400 24px Arial;transition:transform .3s}
+.mosaico a:hover {color:#905128}
+.mosaico a:hover b {transform:translate(3px,-3px)}
+.empresa {background:#112739;color:white}
+.publicos {border-color:#fff4}
+.publicos h3 {color:var(--oro)}
+@media(prefers-reduced-motion:no-preference){
+ .panorama {animation:acercar 4.8s ease-out both}
+ .relato>div {animation:subir .65s var(--salida)}
+}
+@keyframes acercar {from{transform:scale(1.055)}}
+@media(max-width:1050px){
+ .directorio {display:block}
+ .intro {position:static;margin-bottom:32px}
+}
+@media(max-width:700px){
+ .principal .cabecera {padding-block:14px}
+ .cabecera nav a.destacado {padding-inline:8px;gap:4px}
+ .cabecera nav {font-size:.84rem}
+ .cabecera {gap:4px}
+ .cabecera img {width:120px}
+ .escena {min-height:clamp(640px,84svh,820px)}
+ .panorama {object-position:73% center}
+ .escena:before {background:linear-gradient(#031624c9,transparent 30%,#04152390 48%,#041523fa 90%)}
+ .relato {margin:auto 0 0;padding:190px var(--margen) 42px}
+ .relato h1 {font-size:clamp(2.45rem,12vw,4rem);margin:16px 0}
+ .relato p {font-size:1rem}
+ .control {margin-bottom:20px}
+ .pasos button {font-size:.8rem;padding-right:3vw}
+ .pasos small {display:none}
+ .flechas {gap:6px}
+ .flechas button {width:38px;height:38px}
+ .mosaico a {grid-template-columns:23% 1fr auto;gap:4px 14px}
+ .mosaico small {display:none}
+ .mosaico img {grid-row:1/3}
+ .mosaico b {grid-column:3;grid-row:1/3}
+ .mosaico span {font-size:.8rem}
+}
+.cabecera .destacado span,.ir span,.mosaico b {display:inline-block;width:1em;height:1em;flex-shrink:0;background:currentColor;clip-path:polygon(20% 10%,90% 10%,90% 80%,81% 80%,81% 26%,14% 93%,7% 86%,74% 19%,20% 19%);font-size:16px}
+@media(max-width:700px){
+ .panorama {height:65%;object-position:82% center}
+ .escena:before {background:linear-gradient(#031624cc,transparent 26%,#0a1a2820 40%,var(--noche) 65%)}
+ .relato {padding-top:250px}
+ .cabecera nav a.destacado span {display:none}
 }
