@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Dibujo from '../../../componentes/Dibujo';
 import Servicios from '../../../componentes/Servicios';
-import { Cabecera, Foto, Pagina } from '../../../componentes/Marco';
-import { areas, conFoto, empresa, sitio } from '../../../unidades';
+import { Cabecera, Foto, Pagina, SinScript } from '../../../componentes/Marco';
+import { areas, empresa, sitio, tramo } from '../../../unidades';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -28,12 +29,15 @@ export default async function Page(props: Props) {
   return <Pagina>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(migas).replace(/</g, '\\u003c') }} />
     <main>
-    <div className={conFoto(a.slug) ? 'unidad-portada' : 'unidad-portada lisa'}>
-      <Foto slug={a.slug} sizes="100vw" prioridad />
+    <div className="unidad-portada" style={tramo(a.slug)}>
+      <Foto unidad={a} sizes="100vw" recorte="movil" prioridad />
       <Cabecera consulta={a.recibeConsultas ? '#consulta' : undefined} />
-      <div id="contenido" className="unidad-titulo"><h1>Bravera {a.nombre}</h1><p>{a.descripcion}</p>{a.recibeConsultas && <a className="boton oro" href="#consulta">{accion}</a>}</div>
+      <div id="contenido" className="unidad-titulo"><h1>Bravera <span style={{ viewTransitionName: `nombre-${a.slug}` }}>{a.nombre}</span></h1><p>{a.descripcion}</p>{a.recibeConsultas && <a className="boton oro" href="#consulta">{accion}</a>}</div>
     </div>
-      <Servicios unidad={a} accion={accion} catalogo={catalogo} whatsapp={empresa.whatsapp} />
+      <Servicios unidad={a} accion={accion} catalogo={catalogo} whatsapp={empresa.whatsapp} directo={a.recibeConsultas && <SinScript nombre={a.nombre} />}>
+        {a.proceso && <section className="proceso"><h2>{a.procesoTitulo}</h2><Dibujo slug={a.slug} />
+          <ol>{a.proceso.map((p, n) => <li key={p.titulo} data-paso={n + 1}><b aria-hidden="true">{n + 1}</b><div><h3>{p.titulo}</h3><p>{p.texto}</p></div></li>)}</ol></section>}
+      </Servicios>
       <nav className="vecinas" aria-label="Otras unidades">
         <a href={`/unidades/${anterior.slug}/`}><span>Anterior</span>{anterior.nombre}</a>
         <a href={`/unidades/${siguiente.slug}/`}><span>Siguiente</span>{siguiente.nombre}</a>

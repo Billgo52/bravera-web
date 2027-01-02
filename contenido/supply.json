@@ -11,5 +11,21 @@
     "Equipos de protección personal",
     "Suministros de limpieza e higiene"
   ],
-  "recibeConsultas": true
+  "recibeConsultas": true,
+  "encuadre": "50% 50%",
+  "procesoTitulo": "De la ficha técnica al almacén",
+  "proceso": [
+    {
+      "titulo": "Especificaciones",
+      "texto": "Se contrastan la ficha técnica, las cantidades y las alternativas que aceptas."
+    },
+    {
+      "titulo": "Plazo de entrega",
+      "texto": "La cotización indica qué llega, cuándo y a qué dirección."
+    },
+    {
+      "titulo": "Conformidad",
+      "texto": "Al recibir, se cuentan los productos y se comparan con el pedido."
+    }
+  ]
 }

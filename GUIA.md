@@ -10,6 +10,12 @@ Esta versión reemplaza las instrucciones sobre listas de las versiones anterior
 
 No incluyas expedientes ni datos de clientes. Finance es informativa, sin solicitudes. La apertura requiere una decisión separada tras revisar el registro de prestamistas, las obligaciones ante la UIF, los límites de intereses y las garantías. Editor.html permite editar otras descripciones mediante una nueva compilación.
 
+## Campos nuevos de la V7
+
+Con Editor.html puedes cambiar en cada unidad el título del proceso, sus tres pasos y el encuadre de la foto. El encuadre son dos porcentajes, horizontal y vertical, que indican qué punto de la foto se conserva al recortarla. Por ejemplo, 80% 50% conserva la parte derecha. Después de cambiar una foto revisa su encuadre en escritorio y móvil.
+
+La compilación definitiva necesita BRAVERA_DOMICILIO. Sin esa variable, npm run verificar falla.
+
 ## Archivo histórico de la V2
 
 # Bravera Capital · Guía de edición y colaboración

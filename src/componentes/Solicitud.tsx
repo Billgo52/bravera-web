@@ -9,7 +9,9 @@ export default function Solicitud({ revision,elegido, opciones, unidades, fija, 
     elegir(actual => actual && opciones?.includes(actual) ? actual : opciones?.[0]);
   }, [opciones]);
   useEffect(() => {
-    if (elegido) elegir(elegido);
+    if (!elegido) return;
+    elegir(elegido);
+    document.getElementById('servicio')?.focus({ preventScroll: true });
   }, [revision, elegido]);
   const [operacion, operar] = useState('Comprar');
   const mercado = fija === 'motors' || fija === 'inmobiliaria';
@@ -44,7 +46,8 @@ export default function Solicitud({ revision,elegido, opciones, unidades, fija, 
         {unidades.map(u => <option key={u.slug} value={u.slug}>{u.nombre}</option>)}
       </select></label>}
     {mercado && <label>Quiero<select value={operacion} onChange={e=>operar(e.target.value)}>{['Comprar','Vender','Alquilar'].map(x=><option key={x}>{x}</option>)}</select></label>}
-    {opciones && <label>{mercado ? 'Categoría' : 'Servicio a cotizar'}<select value={tipo} onChange={e=>elegir(e.target.value)}>{opciones.map(x=><option key={x}>{x}</option>)}</select></label>}
+    {elegido && tipo === elegido && <p className="elegido" key={revision} role="status"><span>{mercado ? 'Categoría elegida' : 'Servicio elegido'}</span>{elegido}</p>}
+    {opciones && <label>{mercado ? 'Categoría' : 'Servicio a cotizar'}<select id="servicio" value={tipo} onChange={e=>elegir(e.target.value)}>{opciones.map(x=><option key={x}>{x}</option>)}</select></label>}
     <label htmlFor="requerimiento">Qué necesitas</label>
     <textarea id="requerimiento" rows={5} maxLength={1500} value={mensaje} aria-invalid={falta} aria-describedby={falta ? 'falta' : undefined}
       onChange={e => { setMensaje(e.target.value); setAviso(''); setFalta(false); }} />

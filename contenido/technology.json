@@ -1,7 +1,7 @@
 {
   "slug": "technology",
   "nombre": "Technology",
-  "tema": "Tecnología para entidades y empresas",
+  "tema": "Redes, soporte y portales",
   "descripcion": "Desde la conexión de una sede hasta la atención digital al ciudadano. Cotiza según las necesidades de tu empresa o los términos de referencia de tu municipalidad.",
   "detalle": "Indica la entidad, el distrito, la cantidad de equipos o usuarios y el plazo. Puedes incluir un enlace público a los términos de referencia.",
   "puntos": [
@@ -12,5 +12,21 @@
     "Gestión documental y mesa de partes virtual",
     "Desarrollo y mantenimiento de portales web"
   ],
-  "recibeConsultas": true
+  "recibeConsultas": true,
+  "encuadre": "42% 50%",
+  "procesoTitulo": "Del diagnóstico a la prueba",
+  "proceso": [
+    {
+      "titulo": "Diagnóstico",
+      "texto": "Se identifican los equipos, los usuarios y las conexiones de la sede."
+    },
+    {
+      "titulo": "Plan de trabajo",
+      "texto": "Se acuerdan las tareas, las fechas y los horarios en que puede detenerse el servicio."
+    },
+    {
+      "titulo": "Pruebas",
+      "texto": "Cada punto se prueba contigo antes de dar el trabajo por terminado."
+    }
+  ]
 }

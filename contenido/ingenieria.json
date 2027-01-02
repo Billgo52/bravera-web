@@ -10,5 +10,21 @@
     "Mantenimiento de instalaciones",
     "Presupuestos de materiales y mano de obra"
   ],
-  "recibeConsultas": true
+  "recibeConsultas": true,
+  "encuadre": "52% 50%",
+  "procesoTitulo": "Del plano al recorrido final",
+  "proceso": [
+    {
+      "titulo": "Medidas y estado",
+      "texto": "Se toman medidas y se registra cómo se encuentra el ambiente."
+    },
+    {
+      "titulo": "Partidas y cronograma",
+      "texto": "El presupuesto separa materiales y mano de obra, y ordena los trabajos por fecha."
+    },
+    {
+      "titulo": "Recorrido final",
+      "texto": "Se recorre la obra contigo y se anotan los ajustes pendientes."
+    }
+  ]
 }

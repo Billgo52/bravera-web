@@ -8,7 +8,7 @@
 <script>
 const $=s=>document.querySelector(s), form=$('form'), aviso=$('#status');
 // [campo, etiqueta, tipo, ayuda, opcional, patrón]
-const UNIDAD=[['tema','Tema breve de la tarjeta','linea'],['descripcion','Descripción de la unidad','texto'],['detalle','Instrucciones de consulta o alcance','texto'],['recibeConsultas','Esta unidad recibe consultas','casilla']];
+const UNIDAD=[['tema','Tema breve de la tarjeta','linea'],['descripcion','Descripción de la unidad','texto'],['detalle','Instrucciones de consulta o alcance','texto'],['encuadre','Encuadre de la foto','linea','Punto de la foto que se conserva: horizontal y vertical, por ejemplo 50% 50%.',false,/^\d{1,3}% \d{1,3}%$/],['procesoTitulo','Título del proceso','linea'],['proceso','Los tres pasos del proceso','pasos','Un paso por línea, con el título, dos puntos y el texto.'],['recibeConsultas','Esta unidad recibe consultas','casilla']];
 const EMPRESA=[['titular','Titular, primera parte','linea'],['titularDestacado','Titular, parte dorada','linea'],['bajada','Texto bajo el titular','texto'],['nosotros','Presentación de la empresa','texto'],['privados','Empresas y personas','texto'],['publico','Sector público','texto'],['ruc','RUC','linea','11 dígitos. Vacío: no se muestra.',true,/^\d{11}$/],['whatsapp','WhatsApp para consultas','linea','Empieza con 51 y sigue con los 9 dígitos, sin espacios. Vacío: no se muestra.',true,/^519\d{8}$/],['correo','Correo de contacto','linea','Vacío: no se muestra.',true,/^[^\s@]+@[^\s@]+\.[^\s@]+$/]];
 let data, campos;
 $('#file').onchange=async e=>{
@@ -17,14 +17,14 @@ $('#file').onchange=async e=>{
   const file=e.target.files[0];
   data=JSON.parse(await file.text());
   if(!/^(empresa|motors|supply|technology|transportes|ingenieria|finance|inmobiliaria)$/.test(data.slug)||file.name!==data.slug+'.json')throw Error();
-  campos=data.slug==='empresa'?EMPRESA:UNIDAD.filter(([k])=>data.slug!=='finance'||k!=='recibeConsultas');
+  campos=data.slug==='empresa'?EMPRESA:UNIDAD.filter(([k])=>data.slug!=='finance'||!['recibeConsultas','procesoTitulo','proceso'].includes(k));
   if(!campos.every(([k])=>k in data))throw Error();
   $('#campos').replaceChildren(...campos.map(([k,etiqueta,tipo,ayuda])=>{
-   const l=document.createElement('label'),c=document.createElement(tipo==='texto'||tipo==='lista'?'textarea':'input');
+   const l=document.createElement('label'),c=document.createElement(tipo!=='linea'&&tipo!=='casilla'?'textarea':'input');
    c.id=k;
    if(tipo==='casilla'){c.type='checkbox';c.checked=data[k];l.append(c,etiqueta);return l}
    if(tipo==='linea')c.maxLength=k==='tema'?46:80;
-   c.value=tipo==='lista'?data[k].join('\n'):data[k];
+   c.value=tipo==='lista'?data[k].join('\n'):tipo==='pasos'?data[k].map(p=>p.titulo+': '+p.texto).join('\n'):data[k];
    l.append(etiqueta,c);
    if(ayuda){const s=document.createElement('small');s.textContent=ayuda;l.append(s)}
    return l}));
@@ -40,6 +40,7 @@ form.onsubmit=e=>{
   if(tipo==='casilla'){nuevo[k]=c.checked;continue}
   const v=c.value.trim();
   if(!v&&!opcional||v&&patron&&!patron.test(v)){aviso.textContent='Revisa el campo: '+etiqueta+'.';c.focus();return}
+  if(tipo==='pasos'){const pasos=v.split('\n').filter(x=>x.trim()).map(x=>x.match(/^\s*([^:]+?)\s*:\s*(.+?)\s*$/));if(pasos.length!==3||pasos.includes(null)){aviso.textContent='Escribe tres pasos, uno por línea, con título, dos puntos y texto.';c.focus();return}nuevo[k]=pasos.map(m=>({titulo:m[1],texto:m[2]}));continue}
   nuevo[k]=tipo==='lista'?v.split('\n').map(x=>x.trim()).filter(Boolean):v;
  }
  data=nuevo;
