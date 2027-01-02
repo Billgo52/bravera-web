@@ -44,4 +44,4 @@ Bruno aprueba los contenidos y la publicación. Codex verifica el resultado, int
 
 ## Antes de imprimir tarjetas
 
-La solicitud aún se copia localmente. Validar el canal comercial, probar la recepción desde un móvil y confirmar quién responde. Usar el dominio estable https://www.braveracapital.com/ para el QR general. Probar una muestra impresa en Android y iPhone con datos móviles. Posponer los QR por unidad hasta publicar y comprobar las rutas definitivas.
+En esta propuesta la solicitud abre WhatsApp con el número de contenido/empresa.json. Probar la recepción desde un móvil y confirmar quién responde. Usar el dominio estable https://www.braveracapital.com/ para el QR general. Probar una muestra impresa en Android y iPhone con datos móviles. Posponer los QR por unidad hasta publicar y comprobar las rutas definitivas.
