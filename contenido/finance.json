@@ -1,12 +1,12 @@
 {
   "slug": "finance",
   "nombre": "Finance",
-  "tema": "Financiamiento",
-  "descripcion": "Financiamiento para personas y empresas. Esta unidad está en preparación.",
-  "detalle": "La apertura está pendiente de validación legal y operativa. Aún no recibimos solicitudes de crédito ni documentos financieros. Bravera no capta depósitos del público.",
+  "tema": "Préstamos con garantía vehicular",
+  "descripcion": "Préstamos con garantía vehicular para personas y empresas. Producto en preparación, sin solicitudes abiertas.",
+  "detalle": "Bravera Capital prevé prestar con capital propio aportado por sus socios. El cliente devolvería el capital y pagaría los intereses pactados a Bravera. No captamos depósitos ni solicitamos aportes al público.",
   "puntos": [
-    "Personas · Compra de bienes y necesidades personales",
-    "Empresas · Capital de trabajo y adquisición de equipos"
+    "Personas · Financiamiento para gastos personales con vehículo propio",
+    "Empresas · Capital de trabajo para compras, inventario y operación"
   ],
   "recibeConsultas": false
 }

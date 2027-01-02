@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bravera | Editor local</title>
 <style>body{background:#101d2e;color:white;margin:6vh auto;width:min(90%,660px);font:17px/1.5 Arial}h1{font:42px Georgia;color:#f3ce98}label{display:block;margin-bottom:20px}small{display:block;color:#c9d6de}input:not([type=checkbox]),textarea,button{display:block;font:inherit;box-sizing:border-box;margin:8px 0;padding:10px;width:100%;border:none;border-radius:6px}input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:10px}button{background:#f3ce98;cursor:pointer}textarea{height:125px}input[type=file]{background:#193449}:focus-visible{outline:3px solid #fff;outline-offset:2px}</style></head><body>
-<h1>Bravera Capital · Editor</h1>
+<h1>Bravera Capital · Editor</h1><p>Para gestionar servicios o categorías abre Servicios.html.</p>
 <p>Abre un archivo de la carpeta <b>contenido</b>: el de una unidad o <b>empresa.json</b>. Los cambios se descargan en tu equipo. Para publicarlos sigue la guía.</p>
 <input id="file" aria-label="Abrir archivo de contenido" type="file" accept=".json">
 <p role="status" id="status"></p>
@@ -8,7 +8,7 @@
 <script>
 const $=s=>document.querySelector(s), form=$('form'), aviso=$('#status');
 // [campo, etiqueta, tipo, ayuda, opcional, patrón]
-const UNIDAD=[['tema','Tema breve de la tarjeta','linea'],['descripcion','Descripción de la unidad','texto'],['puntos','Ámbitos de trabajo','lista','Escribe uno por línea.'],['detalle','Instrucciones de consulta o alcance','texto'],['recibeConsultas','Esta unidad recibe consultas','casilla']];
+const UNIDAD=[['tema','Tema breve de la tarjeta','linea'],['descripcion','Descripción de la unidad','texto'],['detalle','Instrucciones de consulta o alcance','texto'],['recibeConsultas','Esta unidad recibe consultas','casilla']];
 const EMPRESA=[['titular','Titular, primera parte','linea'],['titularDestacado','Titular, parte dorada','linea'],['bajada','Texto bajo el titular','texto'],['nosotros','Presentación de la empresa','texto'],['privados','Empresas y personas','texto'],['publico','Sector público','texto'],['ruc','RUC','linea','11 dígitos. Vacío: no se muestra.',true,/^\d{11}$/],['whatsapp','WhatsApp para consultas','linea','Empieza con 51 y sigue con los 9 dígitos, sin espacios. Vacío: no se muestra.',true,/^519\d{8}$/],['correo','Correo de contacto','linea','Vacío: no se muestra.',true,/^[^\s@]+@[^\s@]+\.[^\s@]+$/]];
 let data, campos;
 $('#file').onchange=async e=>{
@@ -17,7 +17,7 @@ $('#file').onchange=async e=>{
   const file=e.target.files[0];
   data=JSON.parse(await file.text());
   if(!/^(empresa|motors|supply|technology|transportes|ingenieria|finance|inmobiliaria)$/.test(data.slug)||file.name!==data.slug+'.json')throw Error();
-  campos=data.slug==='empresa'?EMPRESA:UNIDAD;
+  campos=data.slug==='empresa'?EMPRESA:UNIDAD.filter(([k])=>data.slug!=='finance'||k!=='recibeConsultas');
   if(!campos.every(([k])=>k in data))throw Error();
   $('#campos').replaceChildren(...campos.map(([k,etiqueta,tipo,ayuda])=>{
    const l=document.createElement('label'),c=document.createElement(tipo==='texto'||tipo==='lista'?'textarea':'input');

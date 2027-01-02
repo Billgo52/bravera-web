@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bravera | Servicios</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1a28;color:#fff;margin:5vh auto;width:min(92%,770px);font:16px/1.5 system-ui}h1{font:42px Georgia;margin:12px 0}small,summary{color:#f3ce98;letter-spacing:.08em}select,textarea,button{border:none;border-radius:4px;font:inherit;padding:12px;margin:8px 0}textarea,select{width:100%;background:#faf8f1;color:#102034}button,summary{cursor:pointer}button{background:#f3ce98;color:#091722;font-weight:bold}details{margin:20px 0}li{padding:5px;overflow-wrap:anywhere}output{color:#f3ce98;display:block}label{display:block;margin-top:18px}#abrir{max-width:100%}
+</style>
+<small>BRAVERA CAPITAL · USO INTERNO</small><h1>Servicios por unidad</h1>
+<p>Trabaja en tu equipo. Los borradores se guardan en este navegador cuando está disponible el almacenamiento local. Descargar un archivo no cambia la web.</p>
+<label>Unidad<select id="unidad"></select></label>
+<details><summary>Importar la lista vigente</summary><p>Si hiciste cambios desde otro equipo, abre la última copia JSON de la unidad. Reemplazará el borrador local de esa unidad.</p><input type="file" id="abrir" accept=".json"></details>
+<label>Un servicio o categoría por línea. Para quitar uno, borra su línea.<textarea rows="7" id="lista"></textarea></label>
+<output id="estado"></output><button id="guardar">Descargar</button>
+<h2>Vista previa</h2><ol id="vista"></ol>
+<details open><summary>Cómo actualizar Hostinger</summary><p>Solo después de instalar la versión con este editor. Abre el Administrador de archivos del dominio, entra en public_html/servicios y descarga una copia del archivo anterior. Sube el nuevo con idéntico nombre y confirma el reemplazo. Abre la unidad en una ventana privada y revisa la lista. Para deshacer, restaura la copia.</p><p>Conserva el mismo archivo en public/servicios del proyecto para el siguiente despliegue. No subas este editor ni datos de clientes.</p></details>
+<script>
+const base={"finance": {"nombre": "Finance", "puntos": ["Personas · Financiamiento para gastos personales con vehículo propio", "Empresas · Capital de trabajo para compras, inventario y operación"]}, "ingenieria": {"nombre": "Ingeniería & Construcción", "puntos": ["Infraestructura", "Instalaciones", "Mantenimiento de edificaciones"]}, "inmobiliaria": {"nombre": "Inmobiliaria", "puntos": ["Departamentos", "Casas", "Terrenos", "Locales comerciales", "Oficinas"]}, "motors": {"nombre": "Motors", "puntos": ["Autos", "SUV", "Camionetas", "Vans"]}, "supply": {"nombre": "Supply", "puntos": ["Materiales", "Equipos", "Suministros"]}, "technology": {"nombre": "Technology", "puntos": ["Mantenimiento de equipos de cómputo", "Redes y cableado estructurado", "Soporte técnico y mesa de ayuda", "Videovigilancia y mantenimiento de cámaras", "Gestión documental y mesa de partes virtual", "Desarrollo y mantenimiento de portales web"]}, "transportes": {"nombre": "Transportes", "puntos": ["Logística", "Gestión de flotas", "Seguimiento de vehículos"]}};
+const el=id=>document.getElementById(id),u=el('unidad'),l=el('lista'),estado=el('estado'),g=el('guardar');
+for(const [slug,d] of Object.entries(base))u.add(new Option(d.nombre,slug));
+const key=()=> 'bravera.v5.'+u.value;
+function datos(){return l.value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function ver(){
+ const a=datos();
+ el('vista').replaceChildren(...a.map(v=>{const n=document.createElement('li');n.textContent=v;return n}));
+ g.disabled=!a.length||new Set(a.map(x=>x.toLowerCase())).size!==a.length;
+ estado.textContent=g.disabled?'Revisa la lista. Debe tener al menos una línea y ningún duplicado.':u.value==='finance'?'Editar las líneas previstas no activa solicitudes de crédito.':'';
+ g.textContent='Descargar '+u.value+'.json';
+}
+function guardar(){ver();try{localStorage.setItem(key(),l.value)}catch{estado.textContent+=' Descarga antes de cambiar de unidad.'}}
+u.onchange=()=>{l.value=base[u.value].puntos.join('\n');try{l.value=localStorage.getItem(key())??l.value}catch{}ver()};
+l.oninput=guardar;u.onchange();
+el('abrir').onchange=async e=>{
+ try{const d=JSON.parse(await e.target.files[0].text());if(d.slug!==u.value||!Array.isArray(d.puntos)||!d.puntos.every(v=>typeof v==='string'))throw Error();l.value=d.puntos.join('\n');guardar()}
+ catch{estado.textContent='El archivo no corresponde a la unidad seleccionada.'}e.target.value='';
+};
+g.onclick=()=>{const a=document.createElement('a');a.download=u.value+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({slug:u.value,puntos:datos()},null,2)+'\n'],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+</script></html>

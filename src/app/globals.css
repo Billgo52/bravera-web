@@ -120,3 +120,8 @@ section { padding: clamp(4rem, 9vw, 8rem) var(--margen); }
  .destacado span {display:none}
  .unidad-titulo h1 {font-size:clamp(2rem,8.5vw,4rem)}
 }
+.modelo {margin-top:1.5rem;max-width:32rem}
+.pasos-fin h3 {font-size:1.55rem;margin-bottom:.5rem}
+.pasos-fin p {margin-bottom:1.6rem}
+.alcance li,.solicitud select {overflow-wrap:anywhere;max-width:100%}
+.alcance>* {min-width:0}

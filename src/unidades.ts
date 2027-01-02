@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import empresaJson from '../contenido/empresa.json';
 import motors from '../contenido/motors.json';
 import supply from '../contenido/supply.json';
@@ -16,6 +16,9 @@ export const conFoto = (slug: string) => existsSync(`public/fotos/${slug}-640.we
 
 // Un texto vacío o un número mal escrito detiene la compilación con un mensaje claro.
 for (const a of areas) {
+  const lista = JSON.parse(readFileSync('public/servicios/'+a.slug+'.json','utf8'));
+  if(lista.slug!==a.slug || !Array.isArray(lista.puntos) || !lista.puntos.every((x:unknown)=>typeof x==='string' && x.trim())) throw Error('Lista incorrecta en '+a.slug);
+  a.puntos=lista.puntos;
   for (const campo of ['nombre', 'tema', 'descripcion', 'detalle'] as const)
     if (!a[campo]?.trim()) throw new Error(`contenido/${a.slug}.json: completa "${campo}"`);
   if (!Array.isArray(a.puntos) || !a.puntos.length || typeof a.recibeConsultas !== 'boolean')

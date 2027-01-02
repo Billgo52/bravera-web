@@ -1,3 +1,17 @@
+# Bravera Capital · Gestión de servicios
+
+Esta versión reemplaza las instrucciones sobre listas de las versiones anteriores. Las listas vigentes están en public/servicios. Los campos puntos de contenido son históricos y no se usan para actualizar servicios.
+
+1. Instala una vez la exportación estática de esta versión en el servidor. Conserva una copia previa. El editor queda fuera del sitio.
+2. Abre Servicios.html en Chrome o Edge y selecciona la unidad. Importa desde public_html/servicios el JSON vigente si otra persona hizo cambios o cambiaste de equipo.
+3. Edita una línea por servicio. Descarga el archivo y verifica que no tenga sufijos como (1). Conserva la versión anterior.
+4. En Hostinger, abre Sitios web, el panel del dominio y Administrador de archivos. Sustituye solo public_html/servicios/<unidad>.json. Verifica la lista y el selector en una ventana privada. Si hay errores, restaura la copia.
+5. Guarda también la versión en public/servicios en GitHub para conservarla en futuras compilaciones y para visitantes sin JavaScript. Al recompilar ejecuta BRAVERA_STATIC=1 npm run build y npm run verificar.
+
+No incluyas expedientes ni datos de clientes. Finance es informativa, sin solicitudes. La apertura requiere una decisión separada tras revisar el registro de prestamistas, las obligaciones ante la UIF, los límites de intereses y las garantías. Editor.html permite editar otras descripciones mediante una nueva compilación.
+
+## Archivo histórico de la V2
+
 # Bravera Capital · Guía de edición y colaboración
 
 La v1 en Hostinger sigue publicada. Estas instrucciones de edición corresponden a la propuesta v2. Editar GitHub no publica automáticamente en Hostinger.
