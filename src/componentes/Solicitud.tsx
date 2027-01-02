@@ -1,9 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-type Props = { unidades: { slug: string; nombre: string }[]; fija?: string; whatsapp?: string };
-export default function Solicitud({ unidades, fija, whatsapp }: Props) {
+type Props = { opciones?: string[]; unidades: { slug: string; nombre: string }[]; fija?: string; whatsapp?: string };
+export default function Solicitud({ opciones, unidades, fija, whatsapp }: Props) {
   const [slug, setSlug] = useState(fija ?? unidades[0].slug);
+  const [tipo, elegir] = useState(opciones?.[0]);
+  const [operacion, operar] = useState('Comprar');
+  const mercado = fija === 'motors' || fija === 'inmobiliaria';
   const [mensaje, setMensaje] = useState('');
   const [aviso, setAviso] = useState('');
   const [falta, setFalta] = useState(false);
@@ -14,7 +17,7 @@ export default function Solicitud({ unidades, fija, whatsapp }: Props) {
   }, [fija, unidades]);
 
   const nombre = unidades.find(u => u.slug === slug)!.nombre;
-  const texto = `Consulta para Bravera ${nombre}\n${mensaje.trim()}`;
+  const texto = `Consulta para Bravera ${nombre}\n${tipo ? (mercado ? operacion : 'Cotizar') + ' · ' + tipo + '\n' : ''}${mensaje.trim()}`;
   const listo = () => {
     if (mensaje.trim()) return true;
     setFalta(true); document.getElementById('requerimiento')?.focus(); return false;
@@ -34,6 +37,8 @@ export default function Solicitud({ unidades, fija, whatsapp }: Props) {
       <select value={slug} onChange={e => { setSlug(e.target.value); setAviso(''); }}>
         {unidades.map(u => <option key={u.slug} value={u.slug}>{u.nombre}</option>)}
       </select></label>}
+    {mercado && <label>Quiero<select value={operacion} onChange={e=>operar(e.target.value)}>{['Comprar','Vender','Alquilar'].map(x=><option key={x}>{x}</option>)}</select></label>}
+    {opciones && <label>{mercado ? 'Categoría' : 'Servicio a cotizar'}<select value={tipo} onChange={e=>elegir(e.target.value)}>{opciones.map(x=><option key={x}>{x}</option>)}</select></label>}
     <label htmlFor="requerimiento">Qué necesitas</label>
     <textarea id="requerimiento" rows={5} maxLength={1500} value={mensaje} aria-invalid={falta} aria-describedby={falta ? 'falta' : undefined}
       onChange={e => { setMensaje(e.target.value); setAviso(''); setFalta(false); }} />

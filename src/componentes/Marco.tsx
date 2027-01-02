@@ -12,7 +12,7 @@ export function Pie() {
   return <footer className="pie">
     <div><img src="/bravera.svg" width="180" height="45" alt="" />
       <p>Bravera Capital S.A.C.{empresa.ruc && <><br />RUC {empresa.ruc}</>}<br />Huancayo, Junín, Perú</p>
-      <p><small>Imágenes referenciales. Portada de Motors creada con IA.</small></p>
+      <p><small>Imágenes referenciales.</small></p>
       {empresa.correo && <p><a href={`mailto:${empresa.correo}`}>{empresa.correo}</a></p>}</div>
     <nav aria-label="Unidades de negocio"><ul>{areas.map(a => <li key={a.slug}><a href={`/unidades/${a.slug}/`}>Bravera {a.nombre}</a></li>)}</ul></nav>
   </footer>;

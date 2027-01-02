@@ -18,6 +18,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 export default async function Page(props: Props) {
   const a = await lookup(props);
+  const catalogo = ['motors','inmobiliaria'].includes(a.slug);
+  const especial = catalogo || a.slug === 'technology';
+  const accion = catalogo ? 'Consultar disponibilidad' : a.slug === 'technology' ? 'Solicitar cotización' : 'Preparar consulta';
   const i = areas.indexOf(a), anterior = areas.at(i - 1)!, siguiente = areas[(i + 1) % areas.length];
   const migas = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Bravera Capital', item: sitio + '/' },
@@ -28,12 +31,12 @@ export default async function Page(props: Props) {
     <div className={conFoto(a.slug) ? 'unidad-portada' : 'unidad-portada lisa'}>
       <Foto slug={a.slug} sizes="100vw" prioridad />
       <Cabecera consulta={a.recibeConsultas ? '#consulta' : undefined} />
-      <div id="contenido" className="unidad-titulo"><h1>Bravera {a.nombre}</h1><p>{a.descripcion}</p></div>
+      <div id="contenido" className="unidad-titulo"><h1>Bravera {a.nombre}</h1><p>{a.descripcion}</p>{a.recibeConsultas && <a className="boton oro" href="#consulta">{accion}</a>}</div>
     </div>
-      <section className="alcance"><h2>Ámbitos de trabajo</h2><ul>{a.puntos.map(p => <li key={p}>{p}</li>)}</ul></section>
+      {!especial && <section className="alcance"><h2>{a.slug === "finance" ? "Líneas previstas" : "Ámbitos de trabajo"}</h2><ul>{a.puntos.map(p => <li key={p}>{p}</li>)}</ul></section>}
       {a.recibeConsultas
-        ? <section id="consulta" className="consulta"><div><h2>Cómo preparar tu consulta</h2><p>{a.detalle}</p><p className="nota">La disponibilidad se confirma en cada caso. Esta página no guarda tus datos.</p></div>
-            <Solicitud unidades={[{ slug: a.slug, nombre: a.nombre }]} fija={a.slug} whatsapp={empresa.whatsapp} /></section>
+        ? <section id="consulta" className="consulta"><div><h2>{accion}</h2><p>{a.detalle}</p>{catalogo && <p className="nota">Aún no hay anuncios publicados. Puedes consultar por categoría o proponer una venta.</p>}<p className="nota">La disponibilidad se confirma en cada caso. Esta página no guarda tus datos.</p></div>
+            <Solicitud opciones={especial ? a.puntos : undefined} unidades={[{ slug: a.slug, nombre: a.nombre }]} fija={a.slug} whatsapp={empresa.whatsapp} /></section>
         : <section className="consulta"><h2>Estado de esta unidad</h2><p>{a.detalle}</p></section>}
       <nav className="vecinas" aria-label="Otras unidades">
         <a href={`/unidades/${anterior.slug}/`}><span>Anterior</span>{anterior.nombre}</a>

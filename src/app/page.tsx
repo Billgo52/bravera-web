@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
-import Portada from '../componentes/Portada';
 import Solicitud from '../componentes/Solicitud';
 import { Cabecera, Foto, Pagina } from '../componentes/Marco';
 import { areas, empresa, sitio } from '../unidades';
 
-// Solo la portada usa la cursiva; aquí no retrasa las páginas de unidad.
-const cursiva = localFont({ weight: '200 900', style: 'italic', src: '../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-italic.woff2' });
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 const consultables = areas.filter(a => a.recibeConsultas).map(({ slug, nombre }) => ({ slug, nombre }));
 const datos = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Bravera Capital S.A.C.', url: sitio + '/', logo: sitio + '/icon.svg',
@@ -17,22 +13,19 @@ export default function Home() {
   return <Pagina>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos).replace(/</g, '\\u003c') }} />
     <main>
-    <div className="principal">
-      <Cabecera />
-      <Portada italic={cursiva.className} slides={areas.slice(0,3).map((a,i)=>({
-        slug:a.slug, nombre:a.nombre, foto:i===0?'andes':a.slug,
-        titulo:[empresa.titular,'Equipamiento','Tecnología'][i],
-        acento:[empresa.titularDestacado,'para tu empresa.','para tu equipo.'][i],
-        texto:[empresa.bajada,'Envíanos tu lista de materiales o equipos. Revisamos cantidades, especificaciones y entrega en destino.','Cuéntanos qué tareas repite tu equipo. Evaluamos cómo automatizarlas y conectar tus sistemas.'][i]
-      }))}/>
+    <Cabecera />
+    <div id="contenido">
+      <section id="unidades" className="portal">
+        <div className="presentacion"><small>Huancayo · Perú</small>
+          <h1>{empresa.titular} <em>{empresa.titularDestacado}</em></h1>
+          <p>{empresa.bajada}</p></div>
+        {areas.map(a=><a key={a.slug} href={`/unidades/${a.slug}/`}>
+          <Foto slug={a.slug} sizes="(max-width:700px) 50vw, 25vw" prioridad />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden><path d="M4 20 20 4M5 4h15v15"/></svg>
+          <strong>{a.nombre}</strong><span>{a.tema}</span>
+        </a>)}
+      </section>
     </div>
-    <section id="unidades" className="directorio">
-      <div className="intro"><span className="firma">Huancayo · Perú</span><h2>Unidades de negocio</h2></div>
-      <ul className="mosaico">{areas.map((a,i)=><li key={a.slug}><a href={`/unidades/${a.slug}/`}>
-        <small>0{i+1}</small><Foto slug={a.slug} sizes="150px"/>
-        <strong>{a.nombre}</strong><span>{a.tema}</span><b aria-hidden></b>
-      </a></li>)}</ul>
-    </section>
     <section id="empresa" className="empresa">
         <div className="empresa-lema"><h2>Bravera Capital S.A.C.</h2><p>{empresa.nosotros}</p></div>
         <div className="publicos"><div><h3>Empresas y personas</h3><p>{empresa.privados}</p></div><div><h3>Sector público</h3><p>{empresa.publico}</p></div></div>

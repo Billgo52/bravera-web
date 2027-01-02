@@ -1,13 +1,16 @@
 {
   "slug": "technology",
   "nombre": "Technology",
-  "tema": "Software y automatización",
-  "descripcion": "Software, gestión de proyectos y automatización de procesos empresariales.",
-  "detalle": "Describe una tarea que hoy haces manualmente, cuánto tiempo lleva y qué resultado esperas conseguir.",
+  "tema": "Servicios TI para municipios",
+  "descripcion": "Cotiza servicios tecnológicos para tu municipalidad o empresa según sus términos de referencia.",
+  "detalle": "Indica la entidad, el distrito, la cantidad de equipos o usuarios y el plazo. Puedes incluir un enlace público a los términos de referencia.",
   "puntos": [
-    "Software",
-    "Gestión de proyectos",
-    "Automatización de procesos"
+    "Mantenimiento de equipos de cómputo",
+    "Redes y cableado estructurado",
+    "Soporte técnico y mesa de ayuda",
+    "Videovigilancia y mantenimiento de cámaras",
+    "Gestión documental y mesa de partes virtual",
+    "Desarrollo y mantenimiento de portales web"
   ],
   "recibeConsultas": true
 }

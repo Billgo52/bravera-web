@@ -1,11 +1,12 @@
 {
   "slug": "finance",
   "nombre": "Finance",
-  "tema": "Capital propio",
-  "descripcion": "Evaluación de inversiones con capital propio. Su lanzamiento depende de la validación legal y regulatoria. Sin oferta de créditos ni captación de depósitos.",
-  "detalle": "Esta línea se encuentra en evaluación. Bravera no capta depósitos del público.",
+  "tema": "Financiamiento",
+  "descripcion": "Financiamiento para personas y empresas. Esta unidad está en preparación.",
+  "detalle": "La apertura está pendiente de validación legal y operativa. Aún no recibimos solicitudes de crédito ni documentos financieros. Bravera no capta depósitos del público.",
   "puntos": [
-    "Evaluación de inversiones con capital propio"
+    "Personas · Compra de bienes y necesidades personales",
+    "Empresas · Capital de trabajo y adquisición de equipos"
   ],
   "recibeConsultas": false
 }

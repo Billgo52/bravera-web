@@ -1,12 +1,15 @@
 {
   "slug": "inmobiliaria",
   "nombre": "Inmobiliaria",
-  "tema": "Terrenos y proyectos",
-  "descripcion": "Evaluación de terrenos y proyectos inmobiliarios. Sin oferta de inmuebles en este portal.",
-  "detalle": "La evaluación considera la situación registral del predio, el uso permitido del suelo y el acceso a servicios.",
+  "tema": "Compra, venta y alquiler",
+  "descripcion": "Explora por tipo de inmueble o cuéntanos qué propiedad quieres vender o alquilar.",
+  "detalle": "Indica el distrito, el área aproximada y tu presupuesto. Evita compartir documentos o direcciones exactas.",
   "puntos": [
-    "Evaluación de terrenos",
-    "Evaluación de proyectos inmobiliarios"
+    "Departamentos",
+    "Casas",
+    "Terrenos",
+    "Locales comerciales",
+    "Oficinas"
   ],
-  "recibeConsultas": false
+  "recibeConsultas": true
 }

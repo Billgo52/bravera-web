@@ -1,12 +1,14 @@
 {
   "slug": "motors",
   "nombre": "Motors",
-  "tema": "Vehículos y alquiler",
-  "descripcion": "Compra, venta y alquiler de vehículos. Para una consulta, indica el tipo de vehículo, la ciudad y el plazo.",
-  "detalle": "Para un alquiler, especifica las fechas y el número de pasajeros. Si buscas comprar, indica el tipo de vehículo y el presupuesto.",
+  "tema": "Compra y venta de vehículos",
+  "descripcion": "Busca un vehículo, ofrece el tuyo o consulta por un alquiler en Huancayo.",
+  "detalle": "Indica la ciudad, el modelo y el año que buscas o que deseas vender. Para alquileres, incluye las fechas.",
   "puntos": [
-    "Compra y venta de vehículos",
-    "Alquiler de vehículos"
+    "Autos",
+    "SUV",
+    "Camionetas",
+    "Vans"
   ],
   "recibeConsultas": true
 }
