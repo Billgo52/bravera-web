@@ -27,7 +27,7 @@ export default function Solicitud({ unidades, fija, whatsapp }: Props) {
   const enviar = () => {
     if (!listo()) return;
     window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
-    setAviso('Abrimos WhatsApp con tu mensaje. Pulsa enviar allí para terminar.');
+    setAviso('Confirma el envío en WhatsApp. Si no se abrió, permite ventanas emergentes o copia la solicitud.');
   };
   return <form className="solicitud" noValidate onSubmit={e => { e.preventDefault(); whatsapp ? enviar() : copiar(); }}>
     {!fija && <label>Unidad
@@ -38,8 +38,9 @@ export default function Solicitud({ unidades, fija, whatsapp }: Props) {
     <textarea id="requerimiento" rows={5} maxLength={1500} value={mensaje} aria-invalid={falta} aria-describedby={falta ? 'falta' : undefined}
       onChange={e => { setMensaje(e.target.value); setAviso(''); setFalta(false); }} />
     {falta && <p id="falta" className="falta">Describe tu necesidad para preparar la solicitud.</p>}
+    {whatsapp && <p className="nota">Al abrir WhatsApp, compartes el texto con ese servicio. Evita incluir datos sensibles. Bravera recibe tu consulta cuando confirmas el envío allí.</p>}
     <div className="acciones">
-      {whatsapp && <button className="boton oscuro">Enviar por WhatsApp</button>}
+      {whatsapp && <button className="boton oscuro">Abrir WhatsApp</button>}
       <button type={whatsapp ? 'button' : 'submit'} className={whatsapp ? 'boton borde' : 'boton oscuro'} onClick={whatsapp ? copiar : undefined}>Copiar solicitud</button>
     </div>
     <p role="status" className="aviso">{aviso}</p>

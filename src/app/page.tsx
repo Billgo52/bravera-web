@@ -23,7 +23,9 @@ export default function Home() {
       <div id="contenido" className="portada-texto">
         <h1>{empresa.titular} <em className={cursiva.className}>{empresa.titularDestacado}</em></h1>
         <p>{empresa.bajada}</p>
-        <div className="acciones"><a className="boton oro" href="#unidades">Conocer las unidades</a><a className="boton claro" href="#consulta">Preparar una consulta</a></div>
+        <nav className="directos" aria-label="Acceso directo a las siete unidades">
+          {areas.map(a => <a key={a.slug} href={`/unidades/${a.slug}/`}>{a.nombre} <span aria-hidden="true">↗</span></a>)}
+        </nav>
       </div>
     </div>
       <section id="unidades" className="unidades">

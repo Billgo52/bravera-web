@@ -120,3 +120,13 @@ section { padding: clamp(4rem, 9vw, 8rem) var(--margen); }
 @keyframes descubrir { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
 @keyframes subir { from { transform: translateY(36px); opacity: .25; } }
 @keyframes alejar { to { transform: scale(1.1); } }
+
+.directos { display:flex; flex-wrap:wrap; gap:.55rem; max-width:44rem }
+.directos a { background:#0a1a28e6; border:1px solid #a7977e; border-radius:6px; padding:.6rem .85rem; font-size:1rem; min-height:44px }
+.directos span { color:var(--oro); margin-left:.25rem }
+.directos a:is(:hover,:focus-visible) { background:var(--pizarra); border-color:var(--oro) }
+@media(max-width:767px) {
+  .portada-texto { padding-block:3rem 5rem }
+  .portada-texto > p { margin:1rem 0 1.25rem }
+  .directos a { font-size:.92rem; padding:.6rem .65rem }
+}
