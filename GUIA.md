@@ -6,7 +6,7 @@ La v1 en Hostinger sigue publicada. Estas instrucciones de edición corresponden
 
 1. Descarga [la rama de prueba](https://github.com/Billgo52/bravera-web/tree/codex/unidades-v2) con **Code → Download ZIP**. Extrae todo y guarda una copia. Cuando se integre la v2, descarga siempre la última versión de main.
 2. Abre Editor.html en Edge o Chrome. Pulsa **Seleccionar archivo** y abre, por ejemplo, contenido/motors.json. Cada unidad tiene su archivo. También puedes editar directamente en GitHub con el lápiz, conservando las comillas y comas.
-3. Cambia el tema de la tarjeta, la descripción y el párrafo de detalle. No incluyas datos privados. Conserva las advertencias legales. Comprueba autorizaciones antes de anunciar una oferta.
+3. Cambia el tema de la tarjeta, la descripción, los ámbitos de trabajo y el párrafo de detalle. La casilla de consultas decide si la unidad muestra el formulario. Con contenido/empresa.json editas la portada, la presentación, el RUC, el WhatsApp y el correo. Un campo de contacto vacío no aparece en la web. No incluyas datos privados. Conserva las advertencias legales. Comprueba autorizaciones antes de anunciar una oferta.
 4. Pulsa **Descargar texto actualizado**. Sustituye el archivo dentro de contenido por el recién descargado conservando su nombre exacto, sin espacios ni sufijos como (1). Repite para cada unidad.
 5. Para revisar en tu PC instala Node.js 22 LTS desde nodejs.org si te falta. Abre la carpeta que contiene package.json, escribe cmd en la barra de dirección del Explorador y pulsa Intro. Ejecuta, una línea a la vez, en Símbolo del sistema.
 
@@ -24,6 +24,14 @@ La v1 en Hostinger sigue publicada. Estas instrucciones de edición corresponden
 
    Si falla la compilación, detente. En hPanel → Sitios web → braveracapital.com → Administrador de archivos, guarda una copia recuperable de public_html fuera de la carpeta pública. Extrae el ZIP en una carpeta temporal. Copia el contenido de la exportación a public_html, incluyendo _next y unidades. Comprueba que index.html está directamente en public_html. Conserva los archivos ajenos a la web. Usa permisos 644 en archivos públicos y 755 en carpetas. Nunca subas el código fuente, el editor o el ZIP dentro de la web pública. Comprueba las direcciones con y sin www en una ventana privada y restaura el respaldo si falla. Para revertir el código usa Revert en la solicitud integrada.
 
+## Cambiar una fotografía
+
+Guarda tu foto en contenido/fotos con el nombre de la unidad, por ejemplo motors.jpg, y reemplaza la anterior. Conviene que sea horizontal y de 1800 píxeles de ancho o más. La compilación crea sola las versiones ligeras. Usa fotos propias o con licencia comercial, sin placas ni rostros de personas que no lo hayan autorizado, y actualiza contenido/fotos/CREDITOS.md.
+
+## Comprobar antes de publicar
+
+Después de compilar con BRAVERA_STATIC=1 ejecuta `npm run verificar`. Revisa las siete unidades, los enlaces, las URL canónicas y el sitemap. Si muestra un error, no publiques.
+
 ## Trabajo con Claude Code
 
 Abre Billgo52/bravera-web en Claude Code. Una conexión de lectura de Claude no garantiza permiso de escritura. Si el proyecto no aparece revisa en GitHub → Settings → Applications → Installed GitHub Apps el acceso de Claude al repositorio. No hace falta darle acceso a otros proyectos.
@@ -36,4 +44,4 @@ Bruno aprueba los contenidos y la publicación. Codex verifica el resultado, int
 
 ## Antes de imprimir tarjetas
 
-La solicitud aún se copia localmente. Validar el canal comercial, probar la recepción desde un móvil y confirmar quién responde. Usar el dominio estable https://www.braveracapital.com/ para el QR general. Probar una muestra impresa en Android y iPhone con datos móviles. Posponer los QR por unidad hasta publicar y comprobar las rutas definitivas.
+En esta propuesta la solicitud abre WhatsApp con el número de contenido/empresa.json. Probar la recepción desde un móvil y confirmar quién responde. Usar el dominio estable https://www.braveracapital.com/ para el QR general. Probar una muestra impresa en Android y iPhone con datos móviles. Posponer los QR por unidad hasta publicar y comprobar las rutas definitivas.

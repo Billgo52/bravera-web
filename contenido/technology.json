@@ -3,5 +3,11 @@
   "nombre": "Technology",
   "tema": "Software y automatización",
   "descripcion": "Software, gestión de proyectos y automatización de procesos empresariales.",
-  "detalle": "Describe una tarea que hoy haces manualmente, cuánto tiempo lleva y qué resultado esperas conseguir."
+  "detalle": "Describe una tarea que hoy haces manualmente, cuánto tiempo lleva y qué resultado esperas conseguir.",
+  "puntos": [
+    "Software",
+    "Gestión de proyectos",
+    "Automatización de procesos"
+  ],
+  "recibeConsultas": true
 }
