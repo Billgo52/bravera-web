@@ -3,5 +3,10 @@
   "nombre": "Motors",
   "tema": "Vehículos y alquiler",
   "descripcion": "Compra, venta y alquiler de vehículos. Para una consulta, indica el tipo de vehículo, la ciudad y el plazo.",
-  "detalle": "Para un alquiler, especifica las fechas y el número de pasajeros. Si buscas comprar, indica el tipo de vehículo y el presupuesto."
+  "detalle": "Para un alquiler, especifica las fechas y el número de pasajeros. Si buscas comprar, indica el tipo de vehículo y el presupuesto.",
+  "puntos": [
+    "Compra y venta de vehículos",
+    "Alquiler de vehículos"
+  ],
+  "recibeConsultas": true
 }

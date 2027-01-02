@@ -3,5 +3,11 @@
   "nombre": "Supply",
   "tema": "Abastecimiento",
   "descripcion": "Abastecimiento para empresas e instituciones. Evaluamos necesidades de materiales, equipos y suministros según sus especificaciones.",
-  "detalle": "Adjunta a tu requerimiento las cantidades, la ficha técnica, el lugar de entrega y las alternativas que aceptarías."
+  "detalle": "Adjunta a tu requerimiento las cantidades, la ficha técnica, el lugar de entrega y las alternativas que aceptarías.",
+  "puntos": [
+    "Materiales",
+    "Equipos",
+    "Suministros"
+  ],
+  "recibeConsultas": true
 }

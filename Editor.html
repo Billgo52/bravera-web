@@ -1,33 +1,51 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bravera | Editor local</title>
-<style>body{background:#101d2e;color:white;margin:6vh auto;width:min(90%,660px);font:17px/1.5 Arial}h1{font:42px Georgia;color:#f3ce98}input,textarea,button{display:block;font:inherit;box-sizing:border-box;margin:8px 0 20px;padding:10px;width:100%;border:none;border-radius:6px}button{background:#f3ce98;cursor:pointer}textarea{height:125px}</style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bravera | Editor local</title>
+<style>body{background:#101d2e;color:white;margin:6vh auto;width:min(90%,660px);font:17px/1.5 Arial}h1{font:42px Georgia;color:#f3ce98}label{display:block;margin-bottom:20px}small{display:block;color:#c9d6de}input:not([type=checkbox]),textarea,button{display:block;font:inherit;box-sizing:border-box;margin:8px 0;padding:10px;width:100%;border:none;border-radius:6px}input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:10px}button{background:#f3ce98;cursor:pointer}textarea{height:125px}input[type=file]{background:#193449}:focus-visible{outline:3px solid #fff;outline-offset:2px}</style></head><body>
 <h1>Bravera Capital · Editor</h1>
-Abre el archivo de la unidad dentro de la carpeta <b>contenido</b>. Los cambios se descargan en tu equipo. Para publicarlos sigue la guía.
-<input id="file" aria-label="Abrir unidad" type="file" accept=".json">
+<p>Abre un archivo de la carpeta <b>contenido</b>: el de una unidad o <b>empresa.json</b>. Los cambios se descargan en tu equipo. Para publicarlos sigue la guía.</p>
+<input id="file" aria-label="Abrir archivo de contenido" type="file" accept=".json">
 <p role="status" id="status"></p>
-<form hidden><label>Tema breve de la tarjeta<input maxlength="46" required id="tema"></label>
-<label>Descripción de la unidad<textarea required id="descripcion"></textarea></label>
-<label>Instrucciones de consulta o alcance<textarea required id="detalle"></textarea></label>
-<button>Descargar texto actualizado</button></form>
+<form hidden><div id="campos"></div><button>Descargar texto actualizado</button></form>
 <script>
-const form=document.querySelector('form'), statusText=document.querySelector('#status');
-const fields=['tema','descripcion','detalle'];
-let data;
-document.querySelector('#file').onchange=async e=>{
+const $=s=>document.querySelector(s), form=$('form'), aviso=$('#status');
+// [campo, etiqueta, tipo, ayuda, opcional, patrón]
+const UNIDAD=[['tema','Tema breve de la tarjeta','linea'],['descripcion','Descripción de la unidad','texto'],['puntos','Ámbitos de trabajo','lista','Escribe uno por línea.'],['detalle','Instrucciones de consulta o alcance','texto'],['recibeConsultas','Esta unidad recibe consultas','casilla']];
+const EMPRESA=[['titular','Titular, primera parte','linea'],['titularDestacado','Titular, parte dorada','linea'],['bajada','Texto bajo el titular','texto'],['nosotros','Presentación de la empresa','texto'],['privados','Empresas y personas','texto'],['publico','Sector público','texto'],['ruc','RUC','linea','11 dígitos. Vacío: no se muestra.',true,/^\d{11}$/],['whatsapp','WhatsApp para consultas','linea','Empieza con 51 y sigue con los 9 dígitos, sin espacios. Vacío: no se muestra.',true,/^519\d{8}$/],['correo','Correo de contacto','linea','Vacío: no se muestra.',true,/^[^\s@]+@[^\s@]+\.[^\s@]+$/]];
+let data, campos;
+$('#file').onchange=async e=>{
  form.hidden=true;
  try{
- const file=e.target.files[0];
- data=JSON.parse(await file.text());
- if(!/^(motors|supply|technology|transportes|ingenieria|finance|inmobiliaria)$/.test(data.slug)||file.name!==data.slug+'.json'||!fields.every(k=>typeof data[k]==='string'))throw Error();
- fields.forEach(k=>document.getElementById(k).value=data[k]);
- statusText.textContent='Bravera '+data.nombre;
- form.hidden=false;
- }catch{statusText.textContent='Selecciona el JSON original de la unidad.'}
+  const file=e.target.files[0];
+  data=JSON.parse(await file.text());
+  if(!/^(empresa|motors|supply|technology|transportes|ingenieria|finance|inmobiliaria)$/.test(data.slug)||file.name!==data.slug+'.json')throw Error();
+  campos=data.slug==='empresa'?EMPRESA:UNIDAD;
+  if(!campos.every(([k])=>k in data))throw Error();
+  $('#campos').replaceChildren(...campos.map(([k,etiqueta,tipo,ayuda])=>{
+   const l=document.createElement('label'),c=document.createElement(tipo==='texto'||tipo==='lista'?'textarea':'input');
+   c.id=k;
+   if(tipo==='casilla'){c.type='checkbox';c.checked=data[k];l.append(c,etiqueta);return l}
+   if(tipo==='linea')c.maxLength=k==='tema'?46:80;
+   c.value=tipo==='lista'?data[k].join('\n'):data[k];
+   l.append(etiqueta,c);
+   if(ayuda){const s=document.createElement('small');s.textContent=ayuda;l.append(s)}
+   return l}));
+  aviso.textContent='Bravera '+data.nombre;
+  form.hidden=false;
+ }catch{aviso.textContent='Selecciona un archivo original de la carpeta contenido, sin cambiar su nombre.'}
 };
 form.onsubmit=e=>{
  e.preventDefault();
- for(const k of fields){data[k]=document.getElementById(k).value.trim();if(!data[k]){statusText.textContent='Completa todos los campos.';return}}
+ const nuevo={...data};
+ for(const [k,etiqueta,tipo,,opcional,patron] of campos){
+  const c=document.getElementById(k);
+  if(tipo==='casilla'){nuevo[k]=c.checked;continue}
+  const v=c.value.trim();
+  if(!v&&!opcional||v&&patron&&!patron.test(v)){aviso.textContent='Revisa el campo: '+etiqueta+'.';c.focus();return}
+  nuevo[k]=tipo==='lista'?v.split('\n').map(x=>x.trim()).filter(Boolean):v;
+ }
+ data=nuevo;
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
  link.download=data.slug+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+ aviso.textContent='Archivo descargado: '+link.download;
 };
-</script></html>
+</script></body></html>
