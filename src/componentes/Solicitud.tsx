@@ -5,7 +5,12 @@ type Props = { revision?:number; elegido?:string; opciones?: string[]; unidades:
 export default function Solicitud({ revision,elegido, opciones, unidades, fija, whatsapp }: Props) {
   const [slug, setSlug] = useState(fija ?? unidades[0].slug);
   const [tipo, elegir] = useState(opciones?.[0]);
-  useEffect(()=>{elegir(elegido ?? opciones?.[0])},[revision,elegido,opciones]);
+  useEffect(() => {
+    elegir(actual => actual && opciones?.includes(actual) ? actual : opciones?.[0]);
+  }, [opciones]);
+  useEffect(() => {
+    if (elegido) elegir(elegido);
+  }, [revision, elegido]);
   const [operacion, operar] = useState('Comprar');
   const mercado = fija === 'motors' || fija === 'inmobiliaria';
   const [mensaje, setMensaje] = useState('');

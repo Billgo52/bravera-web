@@ -32,7 +32,7 @@ export default function Servicios({unidad:a,accion,catalogo,whatsapp}:{unidad:Un
       a.recibeConsultas ? <section id="consulta" className="consulta"><div><h2>{accion}</h2><p>{a.detalle}</p>
         {catalogo && <p className="nota">Aún no hay anuncios publicados. Puedes consultar por categoría o proponer una venta.</p>}
         <p className="nota">La disponibilidad se confirma en cada caso. Esta página no guarda tus datos.</p></div>
-        <Solicitud elegido={lista.includes(pedido.valor)?pedido.valor:undefined} revision={pedido.n} key={JSON.stringify(lista)} opciones={lista} unidades={[{slug:a.slug,nombre:a.nombre}]} fija={a.slug} whatsapp={whatsapp}/></section>
+        <Solicitud elegido={lista.includes(pedido.valor)?pedido.valor:undefined} revision={pedido.n} opciones={lista} unidades={[{slug:a.slug,nombre:a.nombre}]} fija={a.slug} whatsapp={whatsapp}/></section>
       : <section className="consulta"><h2>Estado de esta unidad</h2><p>{a.detalle}</p></section>}
   </>;
 }
